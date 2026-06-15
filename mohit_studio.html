@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohit Technical Master – Content Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg: #020810;
+  --bg2: #060f1e;
+  --bg3: #0a1628;
+  --card: #0c1830;
+  --border: #0d2a4a;
+  --border2: #1a4a7a;
+  --blue: #0066ff;
+  --cyan: #00ccff;
+  --cyan2: #00eeff;
+  --purple: #6633ff;
+  --green: #00ff88;
+  --red: #ff3355;
+  --amber: #ffaa00;
+  --text: #e0f0ff;
+  --text2: #6699bb;
+  --text3: #334a66;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated grid background */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,100,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,100,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Scanline effect */
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events:none;
+  z-index:0;
+}
+
+/* === HEADER === */
+.header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background: rgba(2,8,16,0.95);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  backdrop-filter: blur(20px);
+}
+
+.logo-text {
+  font-family:'Orbitron',monospace;
+  font-size:14px;
+  font-weight:900;
+  color: var(--cyan);
+  letter-spacing:2px;
+  text-shadow: 0 0 20px rgba(0,204,255,0.5);
+}
+
+.logo-sub {
+  font-size:10px;
+  color: var(--text3);
+  letter-spacing:3px;
+  margin-top:2px;
+  font-family:'Share Tech Mono',monospace;
+}
+
+.header-status {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color: var(--text2);
+  font-family:'Share Tech Mono',monospace;
+}
+
+.db-dot {
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 6px var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100%{opacity:1;} 50%{opacity:0.4;}
+}
+
+/* === LAYOUT === */
+.app {
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns: 260px 1fr;
+  min-height:calc(100vh - 57px);
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  border-right:1px solid var(--border);
+  background: rgba(6,15,30,0.8);
+  padding:16px 0;
+  position:sticky;
+  top:57px;
+  height:calc(100vh - 57px);
+  overflow-y:auto;
+}
+
+.sidebar::-webkit-scrollbar {width:3px;}
+.sidebar::-webkit-scrollbar-thumb {background:var(--border2);}
+
+.nav-section {
+  padding:8px 16px;
+  font-size:10px;
+  letter-spacing:3px;
+  color: var(--text3);
+  font-family:'Share Tech Mono',monospace;
+  margin-top:8px;
+}
+
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 20px;
+  cursor:pointer;
+  transition:all 0.2s;
+  border-left:2px solid transparent;
+  font-size:15px;
+  font-weight:600;
+  color: var(--text2);
+}
+
+.nav-item:hover {
+  background:rgba(0,102,255,0.08);
+  color: var(--cyan);
+  border-left-color: var(--cyan);
+}
+
+.nav-item.active {
+  background:rgba(0,102,255,0.12);
+  color: var(--cyan);
+  border-left-color: var(--cyan);
+}
+
+.nav-icon {
+  font-size:16px;
+  width:20px;
+  text-align:center;
+}
+
+.nav-badge {
+  margin-left:auto;
+  background:var(--blue);
+  color:white;
+  font-size:10px;
+  padding:1px 6px;
+  border-radius:10px;
+  font-family:'Share Tech Mono',monospace;
+}
+
+/* === MAIN CONTENT === */
+.main {
+  padding:24px;
+  overflow-y:auto;
+}
+
+/* === PANELS === */
+.panel {display:none;}
+.panel.active {display:block;}
+
+/* === SECTION HEADING === */
+.section-title {
+  font-family:'Orbitron',monospace;
+  font-size:18px;
+  font-weight:700;
+  color:var(--cyan);
+  margin-bottom:4px;
+  letter-spacing:1px;
+}
+
+.section-sub {
+  color:var(--text2);
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+/* === CARDS === */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:16px;
+  transition: border-color 0.2s;
+}
+
+.card:hover {border-color: var(--border2);}
+
+.card-title {
+  font-size:13px;
+  letter-spacing:2px;
+  color:var(--text3);
+  font-family:'Share Tech Mono',monospace;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.card-title::before {
+  content:'';
+  display:inline-block;
+  width:3px;height:12px;
+  background:var(--cyan);
+  border-radius:2px;
+}
+
+/* === FORM ELEMENTS === */
+label {
+  display:block;
+  font-size:13px;
+  color:var(--text2);
+  margin-bottom:6px;
+  letter-spacing:1px;
+}
+
+input[type=text],input[type=number],textarea,select {
+  width:100%;
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 14px;
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  font-size:15px;
+  outline:none;
+  transition:border-color 0.2s;
+  margin-bottom:14px;
+}
+
+input:focus,textarea:focus,select:focus {
+  border-color:var(--cyan);
+  box-shadow:0 0 0 2px rgba(0,204,255,0.1);
+}
+
+textarea {
+  resize:vertical;
+  line-height:1.6;
+}
+
+select option {background:var(--bg2);}
+
+/* === BUTTONS === */
+.btn {
+  border:none;
+  border-radius:8px;
+  padding:10px 20px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all 0.2s;
+  letter-spacing:1px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+.btn-primary {
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:white;
+  box-shadow:0 4px 15px rgba(0,102,255,0.3);
+}
+
+.btn-primary:hover {
+  transform:translateY(-1px);
+  box-shadow:0 6px 20px rgba(0,102,255,0.5);
+}
+
+.btn-cyan {
+  background:var(--cyan);
+  color:#000;
+}
+
+.btn-cyan:hover {opacity:0.85;}
+
+.btn-danger {
+  background:rgba(255,51,85,0.15);
+  color:var(--red);
+  border:1px solid rgba(255,51,85,0.3);
+}
+
+.btn-danger:hover {background:rgba(255,51,85,0.25);}
+
+.btn-ghost {
+  background:transparent;
+  color:var(--text2);
+  border:1px solid var(--border);
+}
+
+.btn-ghost:hover {border-color:var(--border2);color:var(--text);}
+
+.btn-sm {padding:6px 12px;font-size:13px;}
+
+/* === GRID === */
+.grid-2 {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-3 {display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+
+@media(max-width:900px){
+  .app{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+}
+
+/* === STAT CARDS === */
+.stat-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+  text-align:center;
+}
+
+.stat-num {
+  font-family:'Orbitron',monospace;
+  font-size:28px;
+  font-weight:700;
+  color:var(--cyan);
+  display:block;
+}
+
+.stat-label {
+  font-size:12px;
+  color:var(--text2);
+  letter-spacing:1px;
+  margin-top:4px;
+}
+
+/* === VIDEO CARDS === */
+.video-item {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+  margin-bottom:10px;
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  transition:all 0.2s;
+  cursor:pointer;
+}
+
+.video-item:hover {
+  border-color:var(--border2);
+  background:rgba(12,24,48,0.9);
+}
+
+.video-thumb {
+  width:56px;height:56px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  flex-shrink:0;
+}
+
+.video-meta {flex:1;min-width:0;}
+
+.video-title {
+  font-size:15px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.video-topic {
+  font-size:12px;
+  color:var(--text2);
+  margin-bottom:6px;
+}
+
+.status-badge {
+  display:inline-block;
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:4px;
+  font-family:'Share Tech Mono',monospace;
+  letter-spacing:1px;
+}
+
+.status-draft {background:rgba(255,170,0,0.15);color:var(--amber);}
+.status-ready {background:rgba(0,255,136,0.15);color:var(--green);}
+.status-recorded {background:rgba(0,102,255,0.15);color:#66aaff;}
+.status-published {background:rgba(102,51,255,0.15);color:#aa88ff;}
+
+.video-actions {
+  display:flex;
+  gap:6px;
+  flex-shrink:0;
+}
+
+/* === SCRIPT DISPLAY === */
+.script-block {
+  background:rgba(0,0,0,0.4);
+  border:1px solid var(--border);
+  border-left:3px solid var(--cyan);
+  border-radius:8px;
+  padding:16px;
+  margin-bottom:12px;
+  font-size:15px;
+  line-height:1.8;
+  white-space:pre-wrap;
+}
+
+.script-segment {
+  margin-bottom:16px;
+}
+
+.script-seg-label {
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--text3);
+  font-family:'Share Tech Mono',monospace;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.seg-hook .script-block {border-left-color:var(--red);}
+.seg-story .script-block {border-left-color:var(--cyan);}
+.seg-facts .script-block {border-left-color:var(--amber);}
+.seg-cta .script-block {border-left-color:var(--green);}
+
+/* === TIMELINE === */
+.timeline {
+  display:flex;
+  gap:0;
+  margin:16px 0;
+  border-radius:8px;
+  overflow:hidden;
+}
+
+.tl-seg {
+  height:8px;
+  transition:flex 0.3s;
+}
+
+.tl-hook {background:var(--red);}
+.tl-story {background:var(--cyan);}
+.tl-facts {background:var(--amber);}
+.tl-cta {background:var(--green);}
+
+/* === CHECKLIST === */
+.checklist {list-style:none;}
+
+.checklist li {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+  color:var(--text2);
+}
+
+.checklist li:last-child {border:none;}
+
+.checklist input[type=checkbox] {
+  width:16px;height:16px;
+  margin:0;
+  accent-color:var(--cyan);
+  flex-shrink:0;
+}
+
+/* === MODAL === */
+.modal-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  backdrop-filter:blur(4px);
+}
+
+.modal-overlay.show {display:flex;}
+
+.modal {
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:24px;
+  width:min(680px,95vw);
+  max-height:90vh;
+  overflow-y:auto;
+  position:relative;
+}
+
+.modal-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.modal-title {
+  font-family:'Orbitron',monospace;
+  font-size:16px;
+  color:var(--cyan);
+  letter-spacing:1px;
+}
+
+.modal-close {
+  background:none;
+  border:none;
+  color:var(--text2);
+  font-size:20px;
+  cursor:pointer;
+  padding:4px;
+  line-height:1;
+}
+
+.modal-close:hover {color:var(--red);}
+
+/* === NOTIFICATION === */
+.toast {
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  background:var(--card);
+  border:1px solid var(--cyan);
+  border-radius:10px;
+  padding:12px 20px;
+  font-size:14px;
+  color:var(--cyan);
+  z-index:2000;
+  transform:translateY(80px);
+  opacity:0;
+  transition:all 0.3s;
+  font-family:'Share Tech Mono',monospace;
+  box-shadow:0 0 20px rgba(0,204,255,0.2);
+}
+
+.toast.show {transform:translateY(0);opacity:1;}
+
+/* === SCRIPT PRINT VIEW === */
+.print-card {
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:10px;
+  padding:20px;
+  margin-top:12px;
+}
+
+.timing-bar {
+  display:flex;
+  gap:4px;
+  margin:8px 0 16px;
+  font-size:11px;
+  font-family:'Share Tech Mono',monospace;
+}
+
+.timing-seg {
+  padding:4px 10px;
+  border-radius:4px;
+  color:#000;
+  font-weight:700;
+}
+
+/* === DASHBOARD CHARTS === */
+.progress-row {
+  margin-bottom:12px;
+}
+
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  color:var(--text2);
+  margin-bottom:5px;
+}
+
+.progress-bar {
+  height:6px;
+  background:var(--border);
+  border-radius:3px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  border-radius:3px;
+  transition:width 0.8s ease;
+}
+
+/* === SCROLL === */
+.main::-webkit-scrollbar {width:4px;}
+.main::-webkit-scrollbar-thumb {background:var(--border2);border-radius:2px;}
+
+/* === TOPIC CATEGORY PILLS === */
+.pill {
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:12px;
+  background:rgba(0,102,255,0.15);
+  color:#66aaff;
+  border:1px solid rgba(0,102,255,0.3);
+  margin:2px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+
+.pill:hover,.pill.selected {
+  background:rgba(0,204,255,0.2);
+  color:var(--cyan);
+  border-color:var(--cyan);
+}
+
+/* === DIVIDER === */
+hr {border:none;border-top:1px solid var(--border);margin:20px 0;}
+
+/* === EMPTY STATE === */
+.empty-state {
+  text-align:center;
+  padding:60px 20px;
+  color:var(--text3);
+}
+
+.empty-icon {font-size:48px;margin-bottom:12px;}
+.empty-text {font-size:16px;color:var(--text2);}
+.empty-sub {font-size:13px;margin-top:6px;}
+
+/* === COPY BTN === */
+.copy-btn {
+  float:right;
+  background:rgba(0,204,255,0.1);
+  border:1px solid rgba(0,204,255,0.2);
+  color:var(--cyan);
+  border-radius:6px;
+  padding:3px 10px;
+  font-size:12px;
+  cursor:pointer;
+  font-family:'Share Tech Mono',monospace;
+  transition:all 0.2s;
+}
+
+.copy-btn:hover {background:rgba(0,204,255,0.2);}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div>
+    <div class="logo-text">⬡ MOHIT TECHNICAL MASTER</div>
+    <div class="logo-sub">CONTENT PRODUCTION STUDIO v2.0</div>
+  </div>
+  <div class="header-status">
+    <div class="db-dot"></div>
+    <span id="dbStatus">DB READY</span>
+    &nbsp;|&nbsp;
+    <span id="totalCount">0</span> VIDEOS
+  </div>
+</header>
+
+<!-- APP LAYOUT -->
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="nav-section">WORKSPACE</div>
+    <div class="nav-item active" onclick="showPanel('dashboard')">
+      <span class="nav-icon">◈</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="showPanel('create')">
+      <span class="nav-icon">✦</span> New Video
+    </div>
+    <div class="nav-item" onclick="showPanel('library')">
+      <span class="nav-icon">◉</span> Video Library
+      <span class="nav-badge" id="libCount">0</span>
+    </div>
+
+    <div class="nav-section">TOOLS</div>
+    <div class="nav-item" onclick="showPanel('script')">
+      <span class="nav-icon">≡</span> Script Builder
+    </div>
+    <div class="nav-item" onclick="showPanel('checklist')">
+      <span class="nav-icon">◇</span> Recording Checklist
+    </div>
+    <div class="nav-item" onclick="showPanel('topics')">
+      <span class="nav-icon">◈</span> Topic Bank
+    </div>
+
+    <div class="nav-section">DATA</div>
+    <div class="nav-item" onclick="exportDB()">
+      <span class="nav-icon">↓</span> Export Database
+    </div>
+  </nav>
+
+  <!-- MAIN AREA -->
+  <main class="main">
+
+    <!-- ====== DASHBOARD ====== -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="section-title">COMMAND CENTER</div>
+      <div class="section-sub">Aapke channel ki full picture ek jagah</div>
+
+      <div class="grid-3" id="statsGrid">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-total">0</span>
+          <div class="stat-label">TOTAL VIDEOS</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-ready" style="color:var(--green)">0</span>
+          <div class="stat-label">READY TO RECORD</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-published" style="color:var(--purple)">0</span>
+          <div class="stat-label">PUBLISHED</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <div class="card-title">RECENT VIDEOS</div>
+        <div id="recentVideos">
+          <div class="empty-state">
+            <div class="empty-icon">◈</div>
+            <div class="empty-text">Koi video nahi mila</div>
+            <div class="empty-sub">Pehla video banao → New Video</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title">STATUS BREAKDOWN</div>
+        <div id="progressBars"></div>
+      </div>
+    </div>
+
+    <!-- ====== CREATE VIDEO ====== -->
+    <div class="panel" id="panel-create">
+      <div class="section-title">NEW VIDEO PROJECT</div>
+      <div class="section-sub">Content details bhar ke project save karo</div>
+
+      <div class="card">
+        <div class="card-title">VIDEO INFO</div>
+        <label>Video Title (Catchy Hindi/English)</label>
+        <input type="text" id="inp-title" placeholder="e.g. ChatGPT se Paisa Kaise Kamayein?">
+
+        <label>Topic Category</label>
+        <div style="margin-bottom:14px;">
+          <span class="pill selected" onclick="selectCat(this,'AI Tools')">🤖 AI Tools</span>
+          <span class="pill" onclick="selectCat(this,'Space')">🚀 Space</span>
+          <span class="pill" onclick="selectCat(this,'Robotics')">🦾 Robotics</span>
+          <span class="pill" onclick="selectCat(this,'Cyber Security')">🛡️ Cyber Security</span>
+          <span class="pill" onclick="selectCat(this,'Future Tech')">⚡ Future Tech</span>
+          <span class="pill" onclick="selectCat(this,'Science')">🔬 Science</span>
+          <span class="pill" onclick="selectCat(this,'Internet')">🌐 Internet</span>
+          <span class="pill" onclick="selectCat(this,'Viral Tech')">🔥 Viral Tech</span>
+        </div>
+        <input type="hidden" id="inp-category" value="AI Tools">
+
+        <label>Target Duration</label>
+        <select id="inp-duration">
+          <option value="30s">30 seconds (Short format)</option>
+          <option value="60s" selected>60 seconds (Standard Shorts)</option>
+          <option value="90s">90 seconds (Extended)</option>
+        </select>
+
+        <label>Status</label>
+        <select id="inp-status">
+          <option value="draft">Draft (Script likhni hai)</option>
+          <option value="ready">Ready (Record karna hai)</option>
+          <option value="recorded">Recorded (Edit karna hai)</option>
+          <option value="published">Published ✓</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="card-title">SCRIPT — 4 PARTS</div>
+
+        <div class="timing-bar">
+          <div class="timing-seg tl-hook" style="flex:1;">0–3s</div>
+          <div style="width:4px;"></div>
+          <div class="timing-seg tl-story" style="flex:3;">3–35s STORY</div>
+          <div style="width:4px;"></div>
+          <div class="timing-seg tl-facts" style="flex:2;">35–55s FACTS</div>
+          <div style="width:4px;"></div>
+          <div class="timing-seg tl-cta" style="flex:1;">55–60s</div>
+        </div>
+
+        <div class="script-segment seg-hook">
+          <div class="script-seg-label" style="color:var(--red);">⬡ HOOK (0–3 sec) — Shocking opening line</div>
+          <textarea id="inp-hook" rows="2" placeholder="e.g. Kya aap jaante ho ek AI ne 2025 mein poori company akele chalai?"></textarea>
+        </div>
+
+        <div class="script-segment seg-story">
+          <div class="script-seg-label" style="color:var(--cyan);">⬡ STORY / EXPLANATION (3–35 sec)</div>
+          <textarea id="inp-story" rows="5" placeholder="Main content yahan likhein — simple Hindi mein, curiosity + suspense ke saath..."></textarea>
+        </div>
+
+        <div class="script-segment seg-facts">
+          <div class="script-seg-label" style="color:var(--amber);">⬡ VERIFIED FACTS (35–55 sec)</div>
+          <textarea id="inp-facts" rows="3" placeholder="Latest verified data ya statistics yahan likhein..."></textarea>
+        </div>
+
+        <div class="script-segment seg-cta">
+          <div class="script-seg-label" style="color:var(--green);">⬡ CTA / TAKEAWAY (55–60 sec)</div>
+          <textarea id="inp-cta" rows="2" placeholder="e.g. Aisa hi technology ka gyan chahiye to channel ko SUBSCRIBE karo!"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">PRODUCTION NOTES</div>
+        <label>Visuals / B-Roll Ideas</label>
+        <textarea id="inp-visuals" rows="2" placeholder="e.g. AI robot footage, futuristic city timelapse, neural network animation..."></textarea>
+
+        <label>Keywords / Hashtags</label>
+        <input type="text" id="inp-tags" placeholder="e.g. #AIinHindi #TechShorts #MohitTechnicalMaster">
+
+        <label>Reference Links</label>
+        <input type="text" id="inp-refs" placeholder="Source URLs yahan daalo...">
+      </div>
+
+      <div style="display:flex;gap:10px;margin-bottom:30px;">
+        <button class="btn btn-primary" onclick="saveVideo()">💾 Save Video Project</button>
+        <button class="btn btn-ghost" onclick="clearForm()">Clear Form</button>
+      </div>
+    </div>
+
+    <!-- ====== LIBRARY ====== -->
+    <div class="panel" id="panel-library">
+      <div class="section-title">VIDEO LIBRARY</div>
+      <div class="section-sub">Saare saved video projects</div>
+
+      <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="filterLib('all')" id="f-all" style="border-color:var(--cyan);color:var(--cyan)">All</button>
+        <button class="btn btn-ghost btn-sm" onclick="filterLib('draft')" id="f-draft">Draft</button>
+        <button class="btn btn-ghost btn-sm" onclick="filterLib('ready')" id="f-ready">Ready</button>
+        <button class="btn btn-ghost btn-sm" onclick="filterLib('recorded')" id="f-recorded">Recorded</button>
+        <button class="btn btn-ghost btn-sm" onclick="filterLib('published')" id="f-published">Published</button>
+        <input type="text" id="searchLib" placeholder="Search..." style="flex:1;min-width:140px;margin:0;padding:6px 12px;" oninput="renderLibrary()">
+      </div>
+
+      <div id="libraryList"></div>
+    </div>
+
+    <!-- ====== SCRIPT BUILDER ====== -->
+    <div class="panel" id="panel-script">
+      <div class="section-title">SCRIPT BUILDER</div>
+      <div class="section-sub">Kisi bhi saved video ka clean script dekho aur copy karo</div>
+
+      <div class="card">
+        <label>Video Select Karo</label>
+        <select id="scriptVideoSelect" onchange="loadScript()">
+          <option value="">-- Video choose karo --</option>
+        </select>
+      </div>
+
+      <div id="scriptOutput"></div>
+    </div>
+
+    <!-- ====== CHECKLIST ====== -->
+    <div class="panel" id="panel-checklist">
+      <div class="section-title">RECORDING CHECKLIST</div>
+      <div class="section-sub">Phone se recording se pehle yeh sab check karo</div>
+
+      <div class="card">
+        <div class="card-title">📱 PHONE SETUP</div>
+        <ul class="checklist">
+          <li><input type="checkbox"> Phone landscape/portrait mode decide karo (9:16 ke liye portrait)</li>
+          <li><input type="checkbox"> Camera resolution: 1080p ya usse zyada set karo</li>
+          <li><input type="checkbox"> Storage check karo — kam se kam 2GB free chahiye</li>
+          <li><input type="checkbox"> Battery 80%+ honi chahiye</li>
+          <li><input type="checkbox"> DND mode on karo — koi interruption nahi</li>
+          <li><input type="checkbox"> Phone stabilize karo — tripod ya surface par rakh</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎙️ AUDIO / VOICE</div>
+        <ul class="checklist">
+          <li><input type="checkbox"> Quiet room choose karo — fan, AC band karo recording ke waqt</li>
+          <li><input type="checkbox"> Microphone clean hai (headphone mic ya external mic prefer karo)</li>
+          <li><input type="checkbox"> Script ek baar zor se padh ke rehearse karo</li>
+          <li><input type="checkbox"> Pace: Na bahut fast, na bahut slow — confident tone</li>
+          <li><input type="checkbox"> Ek short test recording karo aur audio quality check karo</li>
+          <li><input type="checkbox"> Poora script record karo, cuts baad mein edit mein karenge</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎬 VISUALS / SCREEN RECORDING</div>
+        <ul class="checklist">
+          <li><input type="checkbox"> Kaunse visuals use karoge — list ready hai?</li>
+          <li><input type="checkbox"> B-roll footage / AI images collect kar lo</li>
+          <li><input type="checkbox"> Subtitles add karni hain — CapCut ya VN app use karo</li>
+          <li><input type="checkbox"> Background music — copyright free use karo (YouTube Audio Library)</li>
+          <li><input type="checkbox"> Intro first 3 sec mein strong hook visual hai?</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✅ BEFORE UPLOAD</div>
+        <ul class="checklist">
+          <li><input type="checkbox"> Video 9:16 aspect ratio mein export hua?</li>
+          <li><input type="checkbox"> Duration 60 seconds ke andar hai?</li>
+          <li><input type="checkbox"> Catchy thumbnail banana hai (Shorts mein auto hota hai)</li>
+          <li><input type="checkbox"> Title mein main keyword hai?</li>
+          <li><input type="checkbox"> Description mein 3–5 hashtags hain?</li>
+          <li><input type="checkbox"> #Shorts hashtag add kiya?</li>
+        </ul>
+      </div>
+
+      <button class="btn btn-ghost" onclick="document.querySelectorAll('.checklist input').forEach(c=>c.checked=false)">Reset All</button>
+    </div>
+
+    <!-- ====== TOPICS ====== -->
+    <div class="panel" id="panel-topics">
+      <div class="section-title">TOPIC BANK</div>
+      <div class="section-sub">Ready-made viral topic ideas — click to use</div>
+
+      <div class="card">
+        <div class="card-title">🤖 AI TOOLS</div>
+        <div id="topics-ai"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🚀 SPACE & SCIENCE</div>
+        <div id="topics-space"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🛡️ CYBER & INTERNET</div>
+        <div id="topics-cyber"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ FUTURE TECH</div>
+        <div id="topics-future"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- VIDEO DETAIL MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">VIDEO DETAIL</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalContent"></div>
+    <hr>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" onclick="editVideo()">✎ Edit</button>
+      <button class="btn btn-ghost btn-sm" id="modalStatusBtn" onclick="cycleStatus()">↻ Status</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteVideo()">✕ Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script>
+// =============================================
+// DATABASE LAYER (SQLite via sql.js)
+// =============================================
+
+let db = null;
+let currentVideoId = null;
+let currentFilter = 'all';
+
+const STORAGE_KEY = 'mtm_sqlite_db';
+
+async function initDB() {
+  try {
+    const SQL = await initSqlJs({
+      locateFile: file => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/${file}`
+    });
+
+    // Load existing DB from localStorage if available
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const arr = new Uint8Array(JSON.parse(saved));
+      db = new SQL.Database(arr);
+    } else {
+      db = new SQL.Database();
+    }
+
+    // Create tables
+    db.run(`
+      CREATE TABLE IF NOT EXISTS videos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        category TEXT,
+        duration TEXT,
+        status TEXT DEFAULT 'draft',
+        hook TEXT,
+        story TEXT,
+        facts TEXT,
+        cta TEXT,
+        visuals TEXT,
+        tags TEXT,
+        refs TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    saveDB();
+    document.getElementById('dbStatus').textContent = 'DB ACTIVE';
+    refreshAll();
+  } catch (e) {
+    console.error('DB init error:', e);
+    document.getElementById('dbStatus').textContent = 'DB ERROR';
+  }
+}
+
+function saveDB() {
+  if (!db) return;
+  const data = db.export();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(data)));
+}
+
+function runQuery(sql, params = []) {
+  if (!db) return [];
+  try {
+    const stmt = db.prepare(sql);
+    stmt.bind(params);
+    const rows = [];
+    while (stmt.step()) rows.push(stmt.getAsObject());
+    stmt.free();
+    return rows;
+  } catch (e) {
+    console.error('Query error:', e, sql);
+    return [];
+  }
+}
+
+function runExec(sql, params = []) {
+  if (!db) return false;
+  try {
+    const stmt = db.prepare(sql);
+    stmt.run(params);
+    stmt.free();
+    saveDB();
+    return true;
+  } catch(e) {
+    console.error('Exec error:', e);
+    return false;
+  }
+}
+
+// =============================================
+// NAVIGATION
+// =============================================
+
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(name)) {
+      n.classList.add('active');
+    }
+  });
+  if (name === 'library') renderLibrary();
+  if (name === 'script') populateScriptSelect();
+  if (name === 'topics') renderTopics();
+  if (name === 'dashboard') renderDashboard();
+}
+
+// =============================================
+// DASHBOARD
+// =============================================
+
+function renderDashboard() {
+  const videos = runQuery('SELECT * FROM videos ORDER BY id DESC');
+  const total = videos.length;
+  const ready = videos.filter(v => v.status === 'ready').length;
+  const published = videos.filter(v => v.status === 'published').length;
+  const recorded = videos.filter(v => v.status === 'recorded').length;
+  const draft = videos.filter(v => v.status === 'draft').length;
+
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-ready').textContent = ready;
+  document.getElementById('stat-published').textContent = published;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('libCount').textContent = total;
+
+  // Recent 4
+  const recent = videos.slice(0, 4);
+  const recentEl = document.getElementById('recentVideos');
+  if (recent.length === 0) {
+    recentEl.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">◈</div>
+      <div class="empty-text">Koi video nahi mila</div>
+      <div class="empty-sub">Pehla video banao → New Video</div>
+    </div>`;
+  } else {
+    recentEl.innerHTML = recent.map(v => videoCard(v)).join('');
+  }
+
+  // Progress bars
+  const pb = document.getElementById('progressBars');
+  if (total === 0) {pb.innerHTML='<div style="color:var(--text3);font-size:13px;">Abhi koi data nahi</div>';return;}
+  pb.innerHTML = [
+    {label:'Draft', val:draft, color:'var(--amber)'},
+    {label:'Ready to Record', val:ready, color:'var(--cyan)'},
+    {label:'Recorded', val:recorded, color:'var(--blue)'},
+    {label:'Published', val:published, color:'var(--green)'},
+  ].map(s => `
+    <div class="progress-row">
+      <div class="progress-label"><span>${s.label}</span><span>${s.val}</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${total?Math.round(s.val/total*100):0}%;background:${s.color}"></div></div>
+    </div>
+  `).join('');
+}
+
+// =============================================
+// SAVE / EDIT VIDEO
+// =============================================
+
+function saveVideo() {
+  const title = document.getElementById('inp-title').value.trim();
+  if (!title) { showToast('⚠ Title zaroor bhar!'); return; }
+
+  const vals = [
+    title,
+    document.getElementById('inp-category').value,
+    document.getElementById('inp-duration').value,
+    document.getElementById('inp-status').value,
+    document.getElementById('inp-hook').value,
+    document.getElementById('inp-story').value,
+    document.getElementById('inp-facts').value,
+    document.getElementById('inp-cta').value,
+    document.getElementById('inp-visuals').value,
+    document.getElementById('inp-tags').value,
+    document.getElementById('inp-refs').value,
+  ];
+
+  if (currentVideoId) {
+    runExec(`UPDATE videos SET title=?,category=?,duration=?,status=?,hook=?,story=?,facts=?,cta=?,visuals=?,tags=?,refs=?,updated_at=CURRENT_TIMESTAMP WHERE id=?`,
+      [...vals, currentVideoId]);
+    showToast('✓ Video updated!');
+    currentVideoId = null;
+  } else {
+    runExec(`INSERT INTO videos (title,category,duration,status,hook,story,facts,cta,visuals,tags,refs) VALUES (?,?,?,?,?,?,?,?,?,?,?)`, vals);
+    showToast('✓ Video project saved!');
+  }
+
+  clearForm();
+  refreshAll();
+}
+
+function clearForm() {
+  ['title','hook','story','facts','cta','visuals','tags','refs'].forEach(id => {
+    const el = document.getElementById('inp-'+id);
+    if (el) el.value = '';
+  });
+  document.getElementById('inp-category').value = 'AI Tools';
+  document.getElementById('inp-status').value = 'draft';
+  document.getElementById('inp-duration').value = '60s';
+  document.querySelectorAll('.pill').forEach((p,i) => {
+    p.classList.toggle('selected', i===0);
+  });
+  currentVideoId = null;
+}
+
+function editVideoLoad(id) {
+  const v = runQuery('SELECT * FROM videos WHERE id=?', [id]);
+  if (!v.length) return;
+  const vid = v[0];
+  closeModal();
+  showPanel('create');
+
+  document.getElementById('inp-title').value = vid.title || '';
+  document.getElementById('inp-category').value = vid.category || 'AI Tools';
+  document.getElementById('inp-duration').value = vid.duration || '60s';
+  document.getElementById('inp-status').value = vid.status || 'draft';
+  document.getElementById('inp-hook').value = vid.hook || '';
+  document.getElementById('inp-story').value = vid.story || '';
+  document.getElementById('inp-facts').value = vid.facts || '';
+  document.getElementById('inp-cta').value = vid.cta || '';
+  document.getElementById('inp-visuals').value = vid.visuals || '';
+  document.getElementById('inp-tags').value = vid.tags || '';
+  document.getElementById('inp-refs').value = vid.refs || '';
+
+  // Update pill selection
+  document.querySelectorAll('.pill').forEach(p => {
+    p.classList.toggle('selected', p.getAttribute('onclick').includes(vid.category));
+  });
+
+  currentVideoId = id;
+}
+
+// =============================================
+// LIBRARY
+// =============================================
+
+function renderLibrary() {
+  const search = (document.getElementById('searchLib')?.value || '').toLowerCase();
+  let videos = runQuery('SELECT * FROM videos ORDER BY id DESC');
+
+  if (currentFilter !== 'all') videos = videos.filter(v => v.status === currentFilter);
+  if (search) videos = videos.filter(v =>
+    (v.title||'').toLowerCase().includes(search) ||
+    (v.category||'').toLowerCase().includes(search)
+  );
+
+  const el = document.getElementById('libraryList');
+  if (videos.length === 0) {
+    el.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">◈</div>
+      <div class="empty-text">Koi video nahi mila</div>
+    </div>`;
+    return;
+  }
+  el.innerHTML = videos.map(v => videoCard(v)).join('');
+}
+
+function filterLib(status) {
+  currentFilter = status;
+  document.querySelectorAll('[id^="f-"]').forEach(b => {
+    b.style.borderColor='';b.style.color='';
+  });
+  const btn = document.getElementById('f-'+status);
+  if(btn){btn.style.borderColor='var(--cyan)';btn.style.color='var(--cyan)';}
+  renderLibrary();
+}
+
+function videoCard(v) {
+  const catEmoji = {
+    'AI Tools':'🤖','Space':'🚀','Robotics':'🦾',
+    'Cyber Security':'🛡️','Future Tech':'⚡','Science':'🔬',
+    'Internet':'🌐','Viral Tech':'🔥'
+  };
+  const emoji = catEmoji[v.category] || '◈';
+  const bgColor = {
+    'AI Tools':'#001833','Space':'#0a0a2e','Robotics':'#001a00',
+    'Cyber Security':'#1a0000','Future Tech':'#0a001a','Science':'#001a1a',
+    'Internet':'#000a1a','Viral Tech':'#1a0500'
+  }[v.category] || '#0c1830';
+
+  return `
+  <div class="video-item" onclick="openModal(${v.id})">
+    <div class="video-thumb" style="background:${bgColor}">${emoji}</div>
+    <div class="video-meta">
+      <div class="video-title">${escHtml(v.title)}</div>
+      <div class="video-topic">${v.category} • ${v.duration}</div>
+      <span class="status-badge status-${v.status}">${v.status.toUpperCase()}</span>
+    </div>
+    <div class="video-actions" onclick="event.stopPropagation()">
+      <button class="btn btn-ghost btn-sm" onclick="editVideoLoad(${v.id})" title="Edit">✎</button>
+    </div>
+  </div>`;
+}
+
+// =============================================
+// MODAL
+// =============================================
+
+let modalVideoId = null;
+
+function openModal(id) {
+  modalVideoId = id;
+  const v = runQuery('SELECT * FROM videos WHERE id=?', [id]);
+  if (!v.length) return;
+  const vid = v[0];
+
+  document.getElementById('modalTitle').textContent = vid.title;
+  document.getElementById('videoModal').classList.add('show');
+
+  const statusLabels = {draft:'→ Mark Ready',ready:'→ Mark Recorded',recorded:'→ Mark Published',published:'→ Back to Draft'};
+  document.getElementById('modalStatusBtn').textContent = statusLabels[vid.status] || '↻';
+
+  document.getElementById('modalContent').innerHTML = `
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+      <span class="status-badge status-${vid.status}">${vid.status.toUpperCase()}</span>
+      <span style="color:var(--text2);font-size:13px;">${vid.category}</span>
+      <span style="color:var(--text3);font-size:13px;">${vid.duration}</span>
+    </div>
+
+    ${vid.hook ? `<div class="script-segment seg-hook"><div class="script-seg-label" style="color:var(--red)">⬡ HOOK</div><div class="script-block"><button class="copy-btn" onclick="copyText(\`${escJs(vid.hook)}\`)">COPY</button>${escHtml(vid.hook)}</div></div>` : ''}
+    ${vid.story ? `<div class="script-segment seg-story"><div class="script-seg-label" style="color:var(--cyan)">⬡ STORY</div><div class="script-block"><button class="copy-btn" onclick="copyText(\`${escJs(vid.story)}\`)">COPY</button>${escHtml(vid.story)}</div></div>` : ''}
+    ${vid.facts ? `<div class="script-segment seg-facts"><div class="script-seg-label" style="color:var(--amber)">⬡ FACTS</div><div class="script-block"><button class="copy-btn" onclick="copyText(\`${escJs(vid.facts)}\`)">COPY</button>${escHtml(vid.facts)}</div></div>` : ''}
+    ${vid.cta ? `<div class="script-segment seg-cta"><div class="script-seg-label" style="color:var(--green)">⬡ CTA</div><div class="script-block"><button class="copy-btn" onclick="copyText(\`${escJs(vid.cta)}\`)">COPY</button>${escHtml(vid.cta)}</div></div>` : ''}
+
+    ${vid.visuals ? `<div style="margin-top:12px;"><div style="font-size:12px;color:var(--text3);margin-bottom:6px;letter-spacing:2px;">VISUALS NOTES</div><div style="color:var(--text2);font-size:14px;">${escHtml(vid.visuals)}</div></div>` : ''}
+    ${vid.tags ? `<div style="margin-top:10px;"><div style="font-size:12px;color:var(--text3);margin-bottom:6px;letter-spacing:2px;">HASHTAGS</div><div style="color:var(--cyan);font-size:13px;">${escHtml(vid.tags)}</div></div>` : ''}
+  `;
+}
+
+function closeModal() {
+  document.getElementById('videoModal').classList.remove('show');
+  modalVideoId = null;
+}
+
+function editVideo() {
+  if (modalVideoId) editVideoLoad(modalVideoId);
+}
+
+function cycleStatus() {
+  if (!modalVideoId) return;
+  const v = runQuery('SELECT status FROM videos WHERE id=?', [modalVideoId]);
+  if (!v.length) return;
+  const order = ['draft','ready','recorded','published'];
+  const cur = v[0].status;
+  const next = order[(order.indexOf(cur)+1) % order.length];
+  runExec('UPDATE videos SET status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?',[next,modalVideoId]);
+  showToast(`✓ Status: ${next.toUpperCase()}`);
+  openModal(modalVideoId);
+  refreshAll();
+}
+
+function deleteVideo() {
+  if (!modalVideoId) return;
+  if (!confirm('Is video ko delete karna chahte ho?')) return;
+  runExec('DELETE FROM videos WHERE id=?',[modalVideoId]);
+  closeModal();
+  showToast('Video deleted');
+  refreshAll();
+  renderLibrary();
+}
+
+// =============================================
+// SCRIPT BUILDER
+// =============================================
+
+function populateScriptSelect() {
+  const videos = runQuery('SELECT id,title FROM videos ORDER BY id DESC');
+  const sel = document.getElementById('scriptVideoSelect');
+  sel.innerHTML = '<option value="">-- Video choose karo --</option>' +
+    videos.map(v => `<option value="${v.id}">${escHtml(v.title)}</option>`).join('');
+  document.getElementById('scriptOutput').innerHTML = '';
+}
+
+function loadScript() {
+  const id = document.getElementById('scriptVideoSelect').value;
+  if (!id) {document.getElementById('scriptOutput').innerHTML='';return;}
+  const v = runQuery('SELECT * FROM videos WHERE id=?',[id]);
+  if (!v.length) return;
+  const vid = v[0];
+
+  const fullScript = [vid.hook, vid.story, vid.facts, vid.cta].filter(Boolean).join('\n\n');
+
+  document.getElementById('scriptOutput').innerHTML = `
+    <div class="print-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <div style="font-family:'Orbitron',monospace;font-size:16px;color:var(--cyan)">${escHtml(vid.title)}</div>
+          <div style="color:var(--text2);font-size:13px;">${vid.category} • ${vid.duration} • <span class="status-badge status-${vid.status}">${vid.status.toUpperCase()}</span></div>
+        </div>
+        <button class="btn btn-cyan btn-sm" onclick="copyText(\`${escJs(fullScript)}\`)">📋 Copy Full Script</button>
+      </div>
+
+      <div class="timeline" style="margin-bottom:16px;">
+        <div class="tl-seg tl-hook" style="flex:1;height:6px;"></div>
+        <div style="width:2px;"></div>
+        <div class="tl-seg tl-story" style="flex:4;height:6px;"></div>
+        <div style="width:2px;"></div>
+        <div class="tl-seg tl-facts" style="flex:3;height:6px;"></div>
+        <div style="width:2px;"></div>
+        <div class="tl-seg tl-cta" style="flex:1;height:6px;"></div>
+      </div>
+
+      ${vid.hook ? `
+      <div class="script-segment seg-hook">
+        <div class="script-seg-label" style="color:var(--red);">🔴 HOOK — 0 to 3 seconds</div>
+        <div class="script-block"><button class="copy-btn" onclick="copyText(\`${escJs(vid.hook)}\`)">COPY</button>${escHtml(vid.hook)}</div>
+      </div>` : ''}
+
+      ${vid.story ? `
+      <div class="script-segment seg-story">
+        <div class="script-seg-label" style="color:var(--cyan);">🔵 STORY — 3 to 35 seconds</div>
+        <div class="script-block"><button class="copy-btn" onclick="copyText(\`${escJs(vid.story)}\`)">COPY</button>${escHtml(vid.story)}</div>
+      </div>` : ''}
+
+      ${vid.facts ? `
+      <div class="script-segment seg-facts">
+        <div class="script-seg-label" style="color:var(--amber);">🟡 FACTS — 35 to 55 seconds</div>
+        <div class="script-block"><button class="copy-btn" onclick="copyText(\`${escJs(vid.facts)}\`)">COPY</button>${escHtml(vid.facts)}</div>
+      </div>` : ''}
+
+      ${vid.cta ? `
+      <div class="script-segment seg-cta">
+        <div class="script-seg-label" style="color:var(--green);">🟢 CTA — 55 to 60 seconds</div>
+        <div class="script-block"><button class="copy-btn" onclick="copyText(\`${escJs(vid.cta)}\`)">COPY</button>${escHtml(vid.cta)}</div>
+      </div>` : ''}
+
+      ${vid.visuals ? `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:8px;">VISUALS / B-ROLL</div>
+        <div style="color:var(--text2);font-size:14px;">${escHtml(vid.visuals)}</div>
+      </div>` : ''}
+
+      ${vid.tags ? `<div style="margin-top:12px;">
+        <div style="font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:6px;">HASHTAGS</div>
+        <div style="color:var(--cyan);font-size:13px;font-family:'Share Tech Mono',monospace;">${escHtml(vid.tags)}</div>
+      </div>` : ''}
+    </div>
+  `;
+}
+
+// =============================================
+// TOPICS
+// =============================================
+
+const TOPICS = {
+  ai: [
+    'ChatGPT se paise kaise kamayein?',
+    'AI ne doctor ki naukri chhin li!',
+    '5 free AI tools jo aapki zindagi badal denge',
+    'Google ka naya AI: GPT-4 se bhi zyada powerful?',
+    'Ghar baithe AI se video banana sikho',
+    'AI deepfake kaise pehchane?',
+    'Sora AI: video banata hai khud se!',
+  ],
+  space: [
+    'Mars par pani mila — kya wahan life hai?',
+    'ISRO ka naya mission — poori duniya hairan!',
+    'Black hole ke andar kya hota hai?',
+    'James Webb telescope ne kya dekha?',
+    'Chandrayaan-4: India ka agli chhalaang',
+    'SpaceX rocket kaise wapas aata hai?',
+  ],
+  cyber: [
+    'Aapka phone hack ho gaya hai — aise pehchane',
+    'Dark web par kya hota hai?',
+    'Password manager kyun zaroori hai?',
+    'Public WiFi par kya bhool ke mat karo',
+    'Sim swap fraud — aapka account khaali ho sakta hai',
+    'VPN sach mein safe karta hai?',
+  ],
+  future: [
+    'Brain chip technology — Neuralink ka sach',
+    '2030 mein kaisi hogi duniya — AI predictions',
+    'Flying cars — kab aayengi India mein?',
+    'Humanoid robots — factory workers ki naukri jaayegi?',
+    '3D printed ghar — sirf 24 ghante mein',
+    'Quantum computer kya aapka phone banayega useless?',
+  ],
+};
+
+function renderTopics() {
+  renderTopicGroup('topics-ai', TOPICS.ai);
+  renderTopicGroup('topics-space', TOPICS.space);
+  renderTopicGroup('topics-cyber', TOPICS.cyber);
+  renderTopicGroup('topics-future', TOPICS.future);
+}
+
+function renderTopicGroup(elId, topics) {
+  document.getElementById(elId).innerHTML = topics.map(t =>
+    `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:14px;color:var(--text2);">${escHtml(t)}</span>
+      <button class="btn btn-ghost btn-sm" onclick="useTopicAsTitle(\`${escJs(t)}\`)">Use →</button>
+    </div>`
+  ).join('');
+}
+
+function useTopicAsTitle(title) {
+  showPanel('create');
+  document.getElementById('inp-title').value = title;
+  showToast('✓ Topic loaded — Script fill karo!');
+}
+
+// =============================================
+// UTILITIES
+// =============================================
+
+function selectCat(el, cat) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('inp-category').value = cat;
+}
+
+function refreshAll() {
+  renderDashboard();
+  document.getElementById('libCount').textContent =
+    runQuery('SELECT COUNT(*) as c FROM videos')[0]?.c || 0;
+  document.getElementById('totalCount').textContent =
+    runQuery('SELECT COUNT(*) as c FROM videos')[0]?.c || 0;
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => showToast('✓ Copied to clipboard!'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function escHtml(str) {
+  return (str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function escJs(str) {
+  return (str||'').replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$/g,'\\$');
+}
+
+function exportDB() {
+  const data = db.export();
+  const blob = new Blob([data], {type:'application/octet-stream'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mohit_studio.sqlite';
+  a.click();
+  showToast('✓ Database exported!');
+}
+
+// Close modal on overlay click
+document.getElementById('videoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// INIT
+initDB();
+</script>
+</body>
+</html>

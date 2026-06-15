@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story Credits Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f172a,#1e293b,#111827);
+    min-height:100vh;
+    overflow:hidden;
+    color:#fff;
+}
+
+.controls{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:100;
+}
+
+.card{
+    width:100%;
+    max-width:700px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:15px;
+    font-size:clamp(24px,5vw,40px);
+}
+
+textarea{
+    width:100%;
+    height:220px;
+    border:none;
+    border-radius:15px;
+    padding:15px;
+    resize:none;
+    font-size:16px;
+    outline:none;
+    background:rgba(255,255,255,.1);
+    color:#fff;
+}
+
+textarea::placeholder{
+    color:#ccc;
+}
+
+.row{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+.group{
+    flex:1;
+    min-width:140px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-size:14px;
+}
+
+input[type=range]{
+    width:100%;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+button{
+    flex:1;
+    border:none;
+    border-radius:12px;
+    padding:14px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.start{
+    background:#22c55e;
+    color:#fff;
+}
+
+.reset{
+    background:#ef4444;
+    color:#fff;
+}
+
+#creditsContainer{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    display:none;
+}
+
+#credits{
+    position:absolute;
+    width:min(90%,900px);
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    white-space:pre-wrap;
+    line-height:1.8;
+    text-shadow:0 0 15px rgba(255,255,255,.4);
+}
+
+@keyframes scrollCredits{
+    from{
+        top:100%;
+    }
+    to{
+        top:-400%;
+    }
+}
+
+.backBtn{
+    position:fixed;
+    top:15px;
+    right:15px;
+    z-index:1000;
+    background:#111827;
+    color:#fff;
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<button class="backBtn" onclick="goBack()">✏ Edit</button>
+
+<div class="controls" id="controls">
+
+<div class="card">
+
+<h1>🎬 Story Credits Generator</h1>
+
+<textarea id="story"
+placeholder="Paste your story here..."></textarea>
+
+<div class="row">
+
+<div class="group">
+<label>Scroll Speed</label>
+<input type="range" id="speed" min="20" max="180" value="60">
+</div>
+
+<div class="group">
+<label>Font Size</label>
+<input type="range" id="fontSize" min="20" max="60" value="32">
+</div>
+
+</div>
+
+<div class="buttons">
+<button class="start" onclick="startCredits()">▶ Start Credits</button>
+<button class="reset" onclick="location.reload()">⏹ Reset</button>
+</div>
+
+</div>
+
+</div>
+
+<div id="creditsContainer">
+<div id="credits"></div>
+</div>
+
+<script>
+
+function startCredits(){
+
+let story=document.getElementById("story").value.trim();
+
+if(!story){
+alert("Please enter a story.");
+return;
+}
+
+let speed=document.getElementById("speed").value;
+let fontSize=document.getElementById("fontSize").value;
+
+let credits=document.getElementById("credits");
+
+credits.innerText=story;
+credits.style.fontSize=fontSize+"px";
+
+credits.style.animation=
+`scrollCredits ${speed}s linear forwards`;
+
+document.getElementById("controls").style.display="none";
+document.getElementById("creditsContainer").style.display="block";
+document.querySelector(".backBtn").style.display="block";
+}
+
+function goBack(){
+
+document.getElementById("controls").style.display="flex";
+document.getElementById("creditsContainer").style.display="none";
+document.querySelector(".backBtn").style.display="none";
+
+let credits=document.getElementById("credits");
+credits.style.animation="none";
+
+}
+
+</script>
+
+</body>
+</html>
